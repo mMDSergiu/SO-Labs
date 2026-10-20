@@ -148,7 +148,7 @@ kill $PID
 
 **(1) How much total RAM does the VM have, and how much is free?**
 
-`free -h` shows 3.3 GiB total (MemTotal 3 461 104 kB), about 414 MiB completely free and 2.1 GiB available. The difference is the 2.0 GiB of buff/cache: Linux uses spare RAM to cache files, and gives it back when a program needs it, so "available" is the useful number, not "free".
+`free -h` shows 3.3 GiB total (MemTotal 3 461 088 kB), about 1.0 GiB completely free and 2.2 GiB available. The difference is the 1.4 GiB of buff/cache: Linux uses spare RAM to cache files, and gives it back when a program needs it, so "available" is the useful number, not "free".
 
 **(2) What is swap, and how much is configured?**
 
@@ -156,7 +156,7 @@ Swap is space on the disk where the kernel can move memory pages that are not us
 
 **(3) How much resident memory (VmRSS) does a bare `sleep` process use, and does that surprise you?**
 
-VmRSS was 7892 kB, almost 8 MB, which surprised me for a program that does nothing. I checked and on Ubuntu 26.04 `/usr/bin/sleep` is a link to the Rust coreutils multi-call binary (one 11 MB program that contains all the coreutils), so a big part of that file is mapped. Also, RSS counts the shared libraries, which are shared with other processes and are not really "owned" by sleep.
+VmRSS was 7852 kB, almost 8 MB, which surprised me for a program that does nothing. I checked and on Ubuntu 26.04 `/usr/bin/sleep` is a link to the Rust coreutils multi-call binary (one 11 MB program that contains all the coreutils), so a big part of that file is mapped. Also, RSS counts the shared libraries, which are shared with other processes and are not really "owned" by sleep.
 
 ## Part 4. Devices and storage (I/O management)
 
